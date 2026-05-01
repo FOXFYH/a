@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>一键复制跳转</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            font-family: "微软雅黑", sans-serif;
+        }
+        .jump-btn {
+            padding: 18px 50px;
+            font-size: 20px;
+            background: #0099ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .jump-btn:hover {
+            background: #0077cc;
+        }
+        .tip {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <button class="jump-btn" onclick="copyAndJump()">一键复制密码并跳转</button>
+        <p class="tip">密码：gk0h | 链接：https://wwbso.lanzoue.com/b019vqncuj</p>
+    </div>
+
+    <script>
+        function copyAndJump() {
+            // 复制密码
+            const password = 'gk0h';
+            navigator.clipboard.writeText(password).then(() => {
+                console.log('密码复制成功');
+            }).catch(err => {
+                console.error('复制失败:', err);
+            });
+            // 跳转链接（新标签页打开）
+            window.open('https://wwbso.lanzoue.com/b019vqncuj', '_blank');
+        }
+    </script>
+</body>
+</html>
