@@ -2,59 +2,226 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>一键复制跳转</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文心售后专网</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f5f5f5;
             font-family: "微软雅黑", sans-serif;
         }
-        .jump-btn {
-            padding: 18px 50px;
-            font-size: 20px;
-            background: #0099ff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.3s;
+        body {
+            background: #f0f4f8;
+            padding: 50px 20px;
         }
-        .jump-btn:hover {
-            background: #0077cc;
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
         }
-        .tip {
-            margin-top: 20px;
-            color: #666;
-            font-size: 14px;
+        h1 {
             text-align: center;
+            color: #222;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        /* 🔥 动态广告样式（标题下方） */
+        .ad-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 12px #00000015;
+            transition: all 0.3s ease;
+            border: 1px solid #ff6600;
+            /* 动态渐变背景动画 */
+            background: linear-gradient(90deg, #fff5cc, #ffebaa, #ffd59e, #fff5cc);
+            background-size: 300% 100%;
+            animation: adGradient 3s linear infinite, adBreath 2s ease-in-out infinite;
+        }
+        /* 背景渐变流动动画 */
+        @keyframes adGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+        /* 呼吸缩放动画 */
+        @keyframes adBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .ad-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px #ff660033;
+        }
+        .ad-text {
+            font-size: 17px;
+            color: #ff4500;
+            font-weight: bold;
+            /* 文字滚动动画 */
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .ad-copy {
+            font-size: 16px;
+            color: #fff;
+            background: #ff6600;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            animation: flash 1s infinite alternate;
+        }
+        /* 复制按钮闪烁动画 */
+        @keyframes flash {
+            0% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        /* 下载条目样式 */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #00000015;
+            transition: all 0.2s ease;
+        }
+        .item:hover {
+            background: #e8f4ff;
+            transform: translateY(-2px);
+        }
+        .name {
+            font-size: 17px;
+            color: #333;
+            font-weight: 500;
+        }
+        .pwd {
+            font-size: 16px;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .tip-text {
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* 弹窗遮罩层 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        /* 弹窗内容 */
+        .modal-content {
+            background: #fff;
+            width: 320px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .modal-pwd {
+            font-size: 20px;
+            color: #0066cc;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .modal-tip {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .download-btn {
+            padding: 12px 30px;
+            background: #0099ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background: #0077cc;
         }
     </style>
 </head>
 <body>
-    <div>
-        <button class="jump-btn" onclick="copyAndJump()">一键复制密码并跳转</button>
-        <p class="tip">密码：gk0h | 链接：https://wwbso.lanzoue.com/b019vqncuj</p>
+    <div class="container">
+        <h1>文心售后专网</h1>
+
+        <!-- 🔥 动态广告（已移到标题下方） -->
+        <div class="ad-item" onclick="copyWx()">
+            <div class="ad-text">广告 软件定制 网站定制 10元起做 微信：17850157572</div>
+            <div class="ad-copy">点击复制</div>
+        </div>
+
+        <!-- 工具箱 -->
+        <div class="item" onclick="copyGo('gk0h','https://wwbso.lanzoue.com/b019vqncuj')">
+            <div class="name">工具箱 下载链接</div>
+            <div class="pwd">密码：gk0h</div>
+        </div>
+        <!-- 沙盒v17 -->
+        <div class="item" onclick="copyGo('1oqw','https://wwbso.lanzoue.com/id9RJ3knecjc')">
+            <div class="name">沙盒 v17 下载链接</div>
+            <div class="pwd">密码：1oqw</div>
+        </div>
+        <!-- 沙盒v16 -->
+        <div class="item" onclick="copyGo('9v0z','https://wwbso.lanzoue.com/ievNP3kneh9c')">
+            <div class="name">沙盒 v16 下载链接</div>
+            <div class="pwd">密码：9v0z</div>
+        </div>
+
+        <p class="tip-text">点击任意条目 → 自动复制密码 + 弹窗确认</p>
+        <p class="tip-text">点击广告 → 一键复制微信号</p>
+    </div>
+
+    <!-- 下载弹窗 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-pwd" id="showPwd"></div>
+            <div class="modal-tip">已复制到剪贴板</div>
+            <button class="download-btn" onclick="startDownload()">开始下载</button>
+        </div>
     </div>
 
     <script>
-        function copyAndJump() {
-            // 复制密码
-            const password = 'gk0h';
-            navigator.clipboard.writeText(password).then(() => {
-                console.log('密码复制成功');
-            }).catch(err => {
-                console.error('复制失败:', err);
+        let currentUrl = '';
+
+        // 复制密码+显示弹窗
+        function copyGo(pwd, url) {
+            currentUrl = url;
+            navigator.clipboard.writeText(pwd).then(() => {
+                document.getElementById('showPwd').textContent = `密码：${pwd}`;
+                document.getElementById('modal').style.display = 'flex';
             });
-            // 跳转链接（新标签页打开）
-            window.open('https://wwbso.lanzoue.com/b019vqncuj', '_blank');
+        }
+
+        // 开始下载
+        function startDownload() {
+            window.open(currentUrl, '_blank');
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 复制微信号
+        function copyWx() {
+            navigator.clipboard.writeText('17850157572').then(() => {
+                alert('微信号已复制到剪贴板');
+            });
         }
     </script>
 </body>
