@@ -25,58 +25,52 @@
             margin-bottom: 15px;
             font-size: 28px;
         }
-        /* 🔥 动态广告样式（标题下方） */
-        .ad-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 25px;
-            margin-bottom: 30px;
-            border-radius: 10px;
-            cursor: pointer;
-            box-shadow: 0 2px 12px #00000015;
-            transition: all 0.3s ease;
-            border: 1px solid #ff6600;
-            /* 动态渐变背景动画 */
+
+        /* 🔥 动态广告语（单独一行，纯展示） */
+        .ad-text-line {
+            text-align: center;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
             background: linear-gradient(90deg, #fff5cc, #ffebaa, #ffd59e, #fff5cc);
             background-size: 300% 100%;
-            animation: adGradient 3s linear infinite, adBreath 2s ease-in-out infinite;
+            animation: adGradient 3s linear infinite;
+            font-size: 16px;
+            color: #ff4500;
+            font-weight: bold;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        /* 🔥 独立复制微信按钮（单独一行） */
+        .wx-copy-btn {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: none;
+            background: #ff6600;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 10px #ff660033;
+            transition: all 0.3s ease;
+            /* 呼吸闪烁动态效果 */
+            animation: wxBreath 2s ease-in-out infinite;
         }
         /* 背景渐变流动动画 */
         @keyframes adGradient {
             0% { background-position: 0% 50%; }
             100% { background-position: 300% 50%; }
         }
-        /* 呼吸缩放动画 */
-        @keyframes adBreath {
+        /* 微信按钮呼吸动画 */
+        @keyframes wxBreath {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.02); }
         }
-        .ad-item:hover {
+        .wx-copy-btn:hover {
             transform: scale(1.03);
-            box-shadow: 0 4px 15px #ff660033;
-        }
-        .ad-text {
-            font-size: 17px;
-            color: #ff4500;
-            font-weight: bold;
-            /* 文字滚动动画 */
-            white-space: nowrap;
-            overflow: hidden;
-        }
-        .ad-copy {
-            font-size: 16px;
-            color: #fff;
-            background: #ff6600;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-weight: bold;
-            animation: flash 1s infinite alternate;
-        }
-        /* 复制按钮闪烁动画 */
-        @keyframes flash {
-            0% { opacity: 1; }
-            100% { opacity: 0.7; }
+            background: #ff5500;
         }
 
         /* 下载条目样式 */
@@ -164,11 +158,11 @@
     <div class="container">
         <h1>文心售后专网</h1>
 
-        <!-- 🔥 动态广告（已移到标题下方） -->
-        <div class="ad-item" onclick="copyWx()">
-            <div class="ad-text">广告 软件定制 网站定制 10元起做 微信：17850157572</div>
-            <div class="ad-copy">点击复制</div>
-        </div>
+        <!-- 🔥 动态广告语（单独一行） -->
+        <div class="ad-text-line">店主支持定做网站、软件、脚本、解决电脑问题 10元起！</div>
+
+        <!-- 🔥 独立复制微信按钮（单独一行） -->
+        <button class="wx-copy-btn" onclick="copyWx()">📞 复制微信号：17850157572</button>
 
         <!-- 工具箱 -->
         <div class="item" onclick="copyGo('gk0h','https://wwbso.lanzoue.com/b019vqncuj')">
@@ -187,7 +181,6 @@
         </div>
 
         <p class="tip-text">点击任意条目 → 自动复制密码 + 弹窗确认</p>
-        <p class="tip-text">点击广告 → 一键复制微信号</p>
     </div>
 
     <!-- 下载弹窗 -->
@@ -220,7 +213,7 @@
         // 复制微信号
         function copyWx() {
             navigator.clipboard.writeText('17850157572').then(() => {
-                alert('微信号已复制到剪贴板');
+                alert('微信号已复制到剪贴板！');
             });
         }
     </script>
